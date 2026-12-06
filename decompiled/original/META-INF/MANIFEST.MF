@@ -1,0 +1,380 @@
+Manifest-Version: 1.0
+
+Name: AndroidManifest.xml
+SHA1-Digest: Y8AFecUqeQ4QkjKvAOnq7UqC00Q=
+
+Name: assets/changelog.txt
+SHA1-Digest: QgiNwcTnCXpBeOOC8U3rcqBeSBY=
+
+Name: classes.dex
+SHA1-Digest: NpofmTSWtucqTa1P2NtmnqECAzs=
+
+Name: res/drawable-nodpi-v4/hud_sou1.png
+SHA1-Digest: 0VHf+T2LVl4+o198lDqNeYzzI04=
+
+Name: res/drawable-nodpi-v4/hud_sou10.png
+SHA1-Digest: rwIrUe7dWm9eJUkQRItj3wcZYkI=
+
+Name: res/drawable-nodpi-v4/hud_sou11.png
+SHA1-Digest: rkAxjFC5CWCEyv4b+Wcs5pmXRHM=
+
+Name: res/drawable-nodpi-v4/hud_sou12.png
+SHA1-Digest: wjzDK0Jad6WP8ezV4UUeva/VrbU=
+
+Name: res/drawable-nodpi-v4/hud_sou13.png
+SHA1-Digest: S8KkZKBHXDhOu2h/lmvib5sFxdA=
+
+Name: res/drawable-nodpi-v4/hud_sou14.png
+SHA1-Digest: u5k6De9aO/j7LCyInH2QnNMQrGY=
+
+Name: res/drawable-nodpi-v4/hud_sou15.png
+SHA1-Digest: fS1n2dYGXT021VsChwO/Zy42k2E=
+
+Name: res/drawable-nodpi-v4/hud_sou16.png
+SHA1-Digest: V2gZIsCSD//teiN2hNS+qcvrd4Y=
+
+Name: res/drawable-nodpi-v4/hud_sou17.png
+SHA1-Digest: oCIWNZdWJNmsaopDHYzls8hpJjQ=
+
+Name: res/drawable-nodpi-v4/hud_sou18.png
+SHA1-Digest: SrFSQ7molA9YE8f4yUbjK7r7+Kk=
+
+Name: res/drawable-nodpi-v4/hud_sou19.png
+SHA1-Digest: D1kNorqP0G/iBEjBpn/E1huBhLM=
+
+Name: res/drawable-nodpi-v4/hud_sou2.png
+SHA1-Digest: j4AjrJtEIDekKRNtk+h/XN19OSU=
+
+Name: res/drawable-nodpi-v4/hud_sou20.png
+SHA1-Digest: EClhrlmO7I0tuKGYSa3y2bZaWd8=
+
+Name: res/drawable-nodpi-v4/hud_sou21.png
+SHA1-Digest: CsHGPD/wvbJQ5rf3CASUf/i7pg4=
+
+Name: res/drawable-nodpi-v4/hud_sou22.png
+SHA1-Digest: f0NVAleskx2LTRNDJ4pNthI7Psg=
+
+Name: res/drawable-nodpi-v4/hud_sou23.png
+SHA1-Digest: /HBRbZWM4kWoSJIBGIjiK0r2bkg=
+
+Name: res/drawable-nodpi-v4/hud_sou24.png
+SHA1-Digest: yNrfNCnMjBna9YBVxNq0L7jT7uo=
+
+Name: res/drawable-nodpi-v4/hud_sou25.png
+SHA1-Digest: SRCBOLn0X8jKbABRMVMcl9QXwBg=
+
+Name: res/drawable-nodpi-v4/hud_sou26.png
+SHA1-Digest: 1pszpaNfCVXXl2YEMO5ip2LoQ7s=
+
+Name: res/drawable-nodpi-v4/hud_sou27.png
+SHA1-Digest: 5FEcjZfEmJJOuxQmIeMa1Ab+Uhc=
+
+Name: res/drawable-nodpi-v4/hud_sou28.png
+SHA1-Digest: dQ03J+zRt/fiWceOMSLhKSUfTJo=
+
+Name: res/drawable-nodpi-v4/hud_sou3.png
+SHA1-Digest: nb+5jTxNBgSuk4zehYFyLIs7Cbw=
+
+Name: res/drawable-nodpi-v4/hud_sou4.png
+SHA1-Digest: s2oLZxTEiqLYK2sKGQa5L4AhIn4=
+
+Name: res/drawable-nodpi-v4/hud_sou5.png
+SHA1-Digest: rf2wNCYWEVEFdwZSOfMXdRCScvc=
+
+Name: res/drawable-nodpi-v4/hud_sou6.png
+SHA1-Digest: OS9E7yt9BaDZe3aPay5B4r401rA=
+
+Name: res/drawable-nodpi-v4/hud_sou7.png
+SHA1-Digest: pHOOSDf54HXWwpv/Hq6nn/qTauI=
+
+Name: res/drawable-nodpi-v4/hud_sou8.png
+SHA1-Digest: 5eMUPRE2bxqkEIMiFDSDu+uI7YY=
+
+Name: res/drawable-nodpi-v4/hud_sou9.png
+SHA1-Digest: tHTUaUzMo8JY5LEJaBc0TyjIm0c=
+
+Name: res/drawable-nodpi-v4/land_0.png
+SHA1-Digest: nMPlrLukasZQ2Kuszr5YvJN42Bg=
+
+Name: res/drawable-nodpi-v4/land_1.png
+SHA1-Digest: dkwerAk02m4cVNviooez935Lk3A=
+
+Name: res/drawable-nodpi-v4/land_10.png
+SHA1-Digest: L84kFDgWf3t4PNUhk9wY/eIIUmE=
+
+Name: res/drawable-nodpi-v4/land_11.png
+SHA1-Digest: EeZKCku+x6O++Xgd27oVu4OIYsM=
+
+Name: res/drawable-nodpi-v4/land_12.png
+SHA1-Digest: zkDRFWTND61Q9iibzkDyVYULDss=
+
+Name: res/drawable-nodpi-v4/land_13.png
+SHA1-Digest: MS3d1u0f4r7ZATXxLoXdCbP6i1U=
+
+Name: res/drawable-nodpi-v4/land_14.png
+SHA1-Digest: DADIyn9PjCTEd/J0d7p1KPSrZ9c=
+
+Name: res/drawable-nodpi-v4/land_15.png
+SHA1-Digest: XxPM7nTkCR1CRfEdJRjoV9JOjxY=
+
+Name: res/drawable-nodpi-v4/land_16.png
+SHA1-Digest: Sq6wvgRc2/FSL5XV+OOQaFn8uTo=
+
+Name: res/drawable-nodpi-v4/land_17.png
+SHA1-Digest: xm3Woye9Q2EvQbQXTLAP7u9xsx0=
+
+Name: res/drawable-nodpi-v4/land_18.png
+SHA1-Digest: roysmuhu3PhCDi59whUxoD8vmbk=
+
+Name: res/drawable-nodpi-v4/land_19.png
+SHA1-Digest: F0OK8jx8TKRJs0aZeCqk6d7HP4A=
+
+Name: res/drawable-nodpi-v4/land_2.png
+SHA1-Digest: 6o2B1HsB/6K2gMasIOAL5TNbTWk=
+
+Name: res/drawable-nodpi-v4/land_20.png
+SHA1-Digest: IpZXUKysWGKVFn4y8UUJbMs+d40=
+
+Name: res/drawable-nodpi-v4/land_21.png
+SHA1-Digest: c/IFURHmHVt4x0MQi6LlwwmnseU=
+
+Name: res/drawable-nodpi-v4/land_22.png
+SHA1-Digest: pdZBTPhEA7/5+XKaf4/N0N+rAHA=
+
+Name: res/drawable-nodpi-v4/land_23.png
+SHA1-Digest: lPAwFDKR75okhXx50oe1609pU9U=
+
+Name: res/drawable-nodpi-v4/land_24.png
+SHA1-Digest: 8fQJJZSHQrT9yvmyKBzjxnItwWE=
+
+Name: res/drawable-nodpi-v4/land_25.png
+SHA1-Digest: NBTueE5cf9N1ZRi2nEcZQ/WjCuA=
+
+Name: res/drawable-nodpi-v4/land_26.png
+SHA1-Digest: 4Irkl6VD8bDD0Kc8y6KJdDA53F4=
+
+Name: res/drawable-nodpi-v4/land_27.png
+SHA1-Digest: 9f0/ixYpfBTPV9wBADeFOq+e7d0=
+
+Name: res/drawable-nodpi-v4/land_28.png
+SHA1-Digest: VxXyzEFFMIME7kvqqNcedlYcGws=
+
+Name: res/drawable-nodpi-v4/land_29.png
+SHA1-Digest: ZQyePr1RMHzYbLBPAIFaiZMxbBs=
+
+Name: res/drawable-nodpi-v4/land_3.png
+SHA1-Digest: Rpq97QOhodmXiPe21oFMMmuIYdU=
+
+Name: res/drawable-nodpi-v4/land_30.png
+SHA1-Digest: OfaMaaDTGILK+H8OlAhkvwUvGoU=
+
+Name: res/drawable-nodpi-v4/land_31.png
+SHA1-Digest: yUmlksmcdcw6JFI1Gf00lojDNJY=
+
+Name: res/drawable-nodpi-v4/land_32.png
+SHA1-Digest: QRMJK+E25YawAq7bDodC5vdL1Tw=
+
+Name: res/drawable-nodpi-v4/land_33.png
+SHA1-Digest: bsIMkNKgf5pF8QHTvZN0ZeiQzQ8=
+
+Name: res/drawable-nodpi-v4/land_34.png
+SHA1-Digest: flPhhiPtUsiszl+GnO6TuGooRQ0=
+
+Name: res/drawable-nodpi-v4/land_35.png
+SHA1-Digest: dUlkTSqABinOtJxywovD/hGcGjs=
+
+Name: res/drawable-nodpi-v4/land_36.png
+SHA1-Digest: v2lfmst3qTM6R5u4eViaRcMb0+c=
+
+Name: res/drawable-nodpi-v4/land_37.png
+SHA1-Digest: QbJDc4ZmseceCxmXV5cgCv5IdBs=
+
+Name: res/drawable-nodpi-v4/land_38.png
+SHA1-Digest: ou1giIcMrLi7sTLm2P/PfmdYUms=
+
+Name: res/drawable-nodpi-v4/land_39.png
+SHA1-Digest: 96DTYYkIFfTM84EQAHo610swlRo=
+
+Name: res/drawable-nodpi-v4/land_4.png
+SHA1-Digest: ZpSJF8yimwqZE3bRcIxbbF12ZLs=
+
+Name: res/drawable-nodpi-v4/land_40.png
+SHA1-Digest: eBm88tdWg2P6k45Hfk6xYV8bE+E=
+
+Name: res/drawable-nodpi-v4/land_41.png
+SHA1-Digest: humWKRwYSEW7Kf7OYwIBHRg/2bg=
+
+Name: res/drawable-nodpi-v4/land_42.png
+SHA1-Digest: GoBZ54S7kVdXH42wzJFuUr6wJhU=
+
+Name: res/drawable-nodpi-v4/land_43.png
+SHA1-Digest: GT1xiZc3tMVgUeXC2y3dk1oket8=
+
+Name: res/drawable-nodpi-v4/land_44.png
+SHA1-Digest: 82weTH6oBdPnps0psG75Pg5irz0=
+
+Name: res/drawable-nodpi-v4/land_45.png
+SHA1-Digest: h6ydAfFpkIfuEG7xhxX/sf0btDk=
+
+Name: res/drawable-nodpi-v4/land_46.png
+SHA1-Digest: 1rH6nI9TApDV99g8syDvC3RScDY=
+
+Name: res/drawable-nodpi-v4/land_47.png
+SHA1-Digest: 8aDx9eOztOVNxw7rUrx1gOPsKFM=
+
+Name: res/drawable-nodpi-v4/land_48.png
+SHA1-Digest: W+1/tL8X6BQDKkpzsjWoczVP5K0=
+
+Name: res/drawable-nodpi-v4/land_49.png
+SHA1-Digest: sHZl8LOOLsJItjEEUohX4f9JKew=
+
+Name: res/drawable-nodpi-v4/land_5.png
+SHA1-Digest: 8qE1oQqmYIyg2oih+njKtyhPfNI=
+
+Name: res/drawable-nodpi-v4/land_50.png
+SHA1-Digest: i5kekmUPy2HbJE9x0UoxCFZuqFI=
+
+Name: res/drawable-nodpi-v4/land_51.png
+SHA1-Digest: 9QpnbATS18Go70Prj7ZjIQ5NUHM=
+
+Name: res/drawable-nodpi-v4/land_52.png
+SHA1-Digest: y+zupeRqRQQh+YBtCDs4vIbvwKE=
+
+Name: res/drawable-nodpi-v4/land_53.png
+SHA1-Digest: guNe+HazxfKFmR9Qq9czdQwGS8Y=
+
+Name: res/drawable-nodpi-v4/land_54.png
+SHA1-Digest: HKSEW+zL1IFwvaldZBCVylC+PgU=
+
+Name: res/drawable-nodpi-v4/land_55.png
+SHA1-Digest: Bc6CmJRksi8EJWXGOElIBOba2s4=
+
+Name: res/drawable-nodpi-v4/land_56.png
+SHA1-Digest: DIGLXCUTqCp5KidnAakggoBnkFw=
+
+Name: res/drawable-nodpi-v4/land_57.png
+SHA1-Digest: BajpOSGSOr6OoqlN/VhvB1yhFTA=
+
+Name: res/drawable-nodpi-v4/land_58.png
+SHA1-Digest: W/03M9ROC07qkdHOidf3qYk5AWk=
+
+Name: res/drawable-nodpi-v4/land_59.png
+SHA1-Digest: NUM1MxQMMiW+q9VhF2GxD9sVCNc=
+
+Name: res/drawable-nodpi-v4/land_6.png
+SHA1-Digest: WkeXqK9mbaHv0rGv7KiEFQo3k9Y=
+
+Name: res/drawable-nodpi-v4/land_60.png
+SHA1-Digest: dGXXm3csKxWbI6p9lETacGRMvto=
+
+Name: res/drawable-nodpi-v4/land_61.png
+SHA1-Digest: nWTY/1/Cg7XvE2LBFAPPIOE13X0=
+
+Name: res/drawable-nodpi-v4/land_62.png
+SHA1-Digest: D8u4VFSQpQsz7c82YH/J56x4FXg=
+
+Name: res/drawable-nodpi-v4/land_63.png
+SHA1-Digest: XxPM7nTkCR1CRfEdJRjoV9JOjxY=
+
+Name: res/drawable-nodpi-v4/land_64.png
+SHA1-Digest: Sq6wvgRc2/FSL5XV+OOQaFn8uTo=
+
+Name: res/drawable-nodpi-v4/land_65.png
+SHA1-Digest: roysmuhu3PhCDi59whUxoD8vmbk=
+
+Name: res/drawable-nodpi-v4/land_66.png
+SHA1-Digest: IpZXUKysWGKVFn4y8UUJbMs+d40=
+
+Name: res/drawable-nodpi-v4/land_67.png
+SHA1-Digest: lPAwFDKR75okhXx50oe1609pU9U=
+
+Name: res/drawable-nodpi-v4/land_68.png
+SHA1-Digest: VxXyzEFFMIME7kvqqNcedlYcGws=
+
+Name: res/drawable-nodpi-v4/land_69.png
+SHA1-Digest: nWTY/1/Cg7XvE2LBFAPPIOE13X0=
+
+Name: res/drawable-nodpi-v4/land_7.png
+SHA1-Digest: OHsbzSscq7E3sYUCwGseBrvnZ+4=
+
+Name: res/drawable-nodpi-v4/land_70.png
+SHA1-Digest: D8u4VFSQpQsz7c82YH/J56x4FXg=
+
+Name: res/drawable-nodpi-v4/land_71.png
+SHA1-Digest: g3c+9NEPeY7zDkN8U7jfKKsDFio=
+
+Name: res/drawable-nodpi-v4/land_72.png
+SHA1-Digest: jhPLJI24IY4fbUPVKD9JxOUDGcs=
+
+Name: res/drawable-nodpi-v4/land_73.png
+SHA1-Digest: 6+RkGb+28ma+FhcZ81tjdQlO6Vw=
+
+Name: res/drawable-nodpi-v4/land_74.png
+SHA1-Digest: odjykB9jD1YHGc4+Cw0e5tm0fT0=
+
+Name: res/drawable-nodpi-v4/land_75.png
+SHA1-Digest: D7uLZ26ibt6bAEc/pRYFCYF5l74=
+
+Name: res/drawable-nodpi-v4/land_76.png
+SHA1-Digest: owRmHgKHH0oCyPApVnbygO/1byw=
+
+Name: res/drawable-nodpi-v4/land_77.png
+SHA1-Digest: ushuMeRs2YoB3Y64Y2qctz58ZA4=
+
+Name: res/drawable-nodpi-v4/land_78.png
+SHA1-Digest: W9e9PVStiFCNDHRxS5R2gqRigo0=
+
+Name: res/drawable-nodpi-v4/land_79.png
+SHA1-Digest: pD/w5bVe7bF+9WKGhZPLx4y9JI0=
+
+Name: res/drawable-nodpi-v4/land_8.png
+SHA1-Digest: Dw/23CIKpRlhRypB3NR3MBOcwaQ=
+
+Name: res/drawable-nodpi-v4/land_80.png
+SHA1-Digest: qiFf5yu73BpXgHpTwWxVG1fkQgY=
+
+Name: res/drawable-nodpi-v4/land_81.png
+SHA1-Digest: /2MdTry5VhG3NC7ep0AEjuzdWWs=
+
+Name: res/drawable-nodpi-v4/land_82.png
+SHA1-Digest: Am4p8IaKp8/xv1F9C+DZDlkoXvI=
+
+Name: res/drawable-nodpi-v4/land_83.png
+SHA1-Digest: t1mFSOZTdNN3jBiSv11Lm4Uht1s=
+
+Name: res/drawable-nodpi-v4/land_9.png
+SHA1-Digest: OHQEIRJMqHmRNfxf8f+hP53Wcw4=
+
+Name: res/drawable-nodpi-v4/mm_car_suv.png
+SHA1-Digest: kGjGZW8LfSbsoSVELiK7+3NZ3Qw=
+
+Name: res/drawable-nodpi-v4/mm_car_suv_drak.png
+SHA1-Digest: lllb+Bg5fgXQjy++Tx/ob09pXIs=
+
+Name: res/drawable-nodpi-v4/mm_music_bg.png
+SHA1-Digest: wlWk+F1l25daGGBovG0rxbzzAzg=
+
+Name: res/drawable-nodpi-v4/mm_nav_bg.png
+SHA1-Digest: 2+RXTDW/SIJ9c3aX2MFdRiwAIJM=
+
+Name: res/drawable/mm_bottom_bg.xml
+SHA1-Digest: 8EbE3b59hQxriKcT+MGoGy7vgyo=
+
+Name: res/drawable/mm_bottom_bg_drak.xml
+SHA1-Digest: KcvLVGFO8vlnP+l3VBYE9Uuiva0=
+
+Name: res/drawable/mm_speed_sign.xml
+SHA1-Digest: oeLWcM20VNelzL+gDzX/7gQVLN8=
+
+Name: res/drawable/mm_top_bg.xml
+SHA1-Digest: wkh0ZYMCeyDpIMul18aYtZEoT3A=
+
+Name: res/drawable/mm_top_bg_drak.xml
+SHA1-Digest: Bv6VvEhHKlTZ4iU2YLmZbwbVyDk=
+
+Name: res/mipmap/ic_launcher.png
+SHA1-Digest: 0Xoq0mwh6NPjG5fGB/GBZ0hFJ5g=
+
+Name: resources.arsc
+SHA1-Digest: fyl+FT3rMHrakOwp/EK9QcTmHMM=
+

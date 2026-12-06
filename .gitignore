@@ -1,0 +1,42 @@
+# ===== 签名密钥（绝对不能上传！！！丢失/泄露将无法再推送覆盖更新） =====
+*.keystore
+*.jks
+*.p12
+*.pfx
+key.properties
+keystore.properties
+
+# ===== 工具链（体积大且可重新下载，不纳入仓库） =====
+/tools/
+
+# ===== 构建产物（由 build_java/build_x5.ps1 重新生成） =====
+/build_java/out/
+/build_java/dex/
+/build_java/build_icon/
+/build_java/rebuilt.apk
+/build_java/sources.txt
+/build_java/classes.txt
+*.class
+
+# ===== APK / 二进制包 =====
+*.apk
+*.ap_
+*.aab
+
+# ===== 备份与临时文件 =====
+*.orig
+*.bak
+*~
+Thumbs.db
+.DS_Store
+
+# ===== IDE / Agent 本地状态 =====
+.vscode/
+.idea/
+.trae/
+
+# ===== 旧的/重复源码快照（实际编译以 src_all/ 为准，避免与 v1.1.0 冲突） =====
+/src/
+
+# ===== apktool 中间构建产物（由 apktool b 重新生成） =====
+/decompiled/build/
