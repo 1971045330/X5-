@@ -1,4 +1,8 @@
-当前版本 v1.2.0 (4)
+当前版本 v1.2.1 (5)
+
+## v1.2.1
+
+- 修复超宽屏(1920×720 等)黑边/铺不满:manifest 增加 supports-screens、resizeableActivity=true、maxAspectRatio=10.0,解除系统对低 targetSdk 应用的默认最大纵横比限制,布局仍按 1280×720 等比缩放
 
 ## v1.2.0
 

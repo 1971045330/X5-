@@ -17,8 +17,8 @@ $dexDir = Join-Path $bj 'dex'
 $sourcesTxt = Join-Path $bj 'sources.txt'
 $classesTxt = Join-Path $bj 'classes.txt'
 $rebuilt = Join-Path $bj 'rebuilt.apk'
-$unsigned = Join-Path $base 'X5Launcher_v1.2.0_unsigned.apk'
-$finalApk = Join-Path $base 'X5Launcher_v1.2.0.apk'
+$unsigned = Join-Path $base 'X5Launcher_v1.2.1_unsigned.apk'
+$finalApk = Join-Path $base 'X5Launcher_v1.2.1.apk'
 
 $ascii = New-Object System.Text.ASCIIEncoding
 
