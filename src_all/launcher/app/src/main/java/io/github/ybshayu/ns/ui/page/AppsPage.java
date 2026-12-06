@@ -58,6 +58,19 @@ public class AppsPage extends Page implements AppRepo.Listener {
     private Runnable uninstallAutoHide;
     private String filter = "";
 
+    /* v1.2.0：图标轻量刷新。列表结构（pkg+顺序）没变时，图标加载完成只更新对应
+     * ImageView，不再 removeAllViews 整表重建 —— 冷启动后几十个图标陆续到位，
+     * 原来每 250ms 全量重建一次网格，主线程被大量 View 分配/布局占满，肉眼可见卡顿。 */
+    private static final class IconSlot {
+        AppRepo.Entry entry;
+        FrameLayout wrap;
+        boolean loaded;
+    }
+    private final List<IconSlot> iconSlots = new ArrayList<IconSlot>();
+    private String gridKey = "";
+    private int lastVisibleCount;
+    private int lastHiddenCount;
+
     /* v2.5.2：视口底边渐隐（还有内容就显示，滚到底淡出）。 */
     private ScrollView svScroll;
     private View svFade;
@@ -159,16 +172,18 @@ public class AppsPage extends Page implements AppRepo.Listener {
 
     @Override
     public void onAppsChanged() {
+        /* v1.2.0：结构没变只补图标，不整表重建（图标到位通知占绝大多数）。 */
+        if (keyOf(computeShown()).equals(gridKey)) {
+            refreshIcons();
+            return;
+        }
         buildGrid();
     }
 
     /* ---------- 网格 ---------- */
 
-    private void buildGrid() {
-        dismissUninstallOverlay();   // 任何刷新都清掉浮层
-        grid.removeAllViews();
-        Context c = getContext();
-
+    /** 当前过滤/隐藏/排序条件下应显示的应用列表（结构判断与网格构建共用）。 */
+    private List<AppRepo.Entry> computeShown() {
         List<AppRepo.Entry> all = repo.apps();
         /* P3-16：先滤掉隐藏的，再按用户保存的顺序排。 */
         List<String> hidden = prefs != null ? prefs.getHiddenApps() : new ArrayList<String>();
@@ -187,14 +202,51 @@ public class AppsPage extends Page implements AppRepo.Listener {
                 shown.add(e);
             }
         }
+        lastVisibleCount = visible.size();
+        lastHiddenCount = hidden.size();
+        return shown;
+    }
 
-        setChip("共 " + visible.size() + " 个应用 · 点按打开 · 长按卸载");
+    /** 列表结构签名：包名 + 名称 + 顺序 + 编辑态。任一变化都会触发整表重建。 */
+    private String keyOf(List<AppRepo.Entry> shown) {
+        StringBuilder sb = new StringBuilder(arrangeMode ? "1" : "0");
+        for (AppRepo.Entry e : shown) {
+            sb.append('|').append(e.pkg).append('#').append(e.label);
+        }
+        return sb.toString();
+    }
+
+    /** 只把已到位的系统图标填进对应格子，不动其它任何 View。 */
+    private void refreshIcons() {
+        for (IconSlot s : iconSlots) {
+            if (s.loaded) continue;
+            Drawable d = repo.iconOf(s.entry);
+            if (d == null) continue;
+            s.wrap.removeAllViews();
+            ImageView iv = new ImageView(getContext());
+            iv.setImageDrawable(d);
+            iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            s.wrap.addView(iv, Ui.flpm(34, 34, Gravity.CENTER, 0, 0, 0, 0));
+            s.loaded = true;
+        }
+    }
+
+    private void buildGrid() {
+        dismissUninstallOverlay();   // 结构重建时清掉浮层
+        grid.removeAllViews();
+        iconSlots.clear();
+        Context c = getContext();
+
+        List<AppRepo.Entry> shown = computeShown();
+        gridKey = keyOf(shown);
+
+        setChip("共 " + lastVisibleCount + " 个应用 · 点按打开 · 长按卸载");
         updateArrangeBar();
         if (shown.isEmpty()) {
             String msg;
             if (filter.length() > 0) {
                 msg = "没有匹配的应用";
-            } else if (hidden.size() > 0) {
+            } else if (lastHiddenCount > 0) {
                 msg = "应用都被隐藏了 · 点右下角「编辑」，再用顶部「已隐藏」恢复";
             } else {
                 msg = "没有找到可启动的应用";
@@ -252,6 +304,12 @@ public class AppsPage extends Page implements AppRepo.Listener {
                     34, Palette.TX);
             iconWrap.addView(iv, Ui.flGravity(34, 34, Gravity.CENTER));
         }
+        /* v1.2.0：登记图标槽位，供 refreshIcons() 轻量回填。 */
+        IconSlot slot = new IconSlot();
+        slot.entry = e;
+        slot.wrap = iconWrap;
+        slot.loaded = sysIcon != null;
+        iconSlots.add(slot);
         col.addView(iconWrap, Ui.lp(50, 50));
 
         TextView n = Ui.text(c, e.label, 13, Palette.TX, true);

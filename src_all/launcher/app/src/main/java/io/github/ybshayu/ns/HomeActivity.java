@@ -243,6 +243,7 @@ public class HomeActivity extends Activity implements ThemeState.Listener {
             new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(
                     new Runnable() {
                         public void run() {
+                            ensurePage(PAGE_SETTINGS);
                             if (pages[PAGE_SETTINGS] instanceof SettingsPage) {
                                 ((SettingsPage) pages[PAGE_SETTINGS]).resetAllColors();
                             }
@@ -695,7 +696,18 @@ public class HomeActivity extends Activity implements ThemeState.Listener {
                 Gravity.BOTTOM, DOCK_MARGIN, 0, DOCK_MARGIN, DOCK_BOTTOM));
     }
 
+    /**
+     * v1.2.0：内页懒加载。冷启动不再一次性构建四个内页（设置页光色块就 162 个 View，
+     * 合计上千个），改为第一次进入时才由 {@link #ensurePage(int)} 构建。
+     * 启动只搭主页，冷启动主线程工作量大幅下降。
+     */
     private void buildPages() {
+        // 故意为空：内页全部改由 ensurePage() 按需构建。
+    }
+
+    /** 第一次进入某个内页时才构建它（含监听器绑定与挂载到 stage）。 */
+    private void ensurePage(int index) {
+        if (index < 0 || index >= PAGE_COUNT || pages[index] != null) return;
         Page.Host host = new Page.Host() {
             public void onBack() {
                 showPage(-1);
@@ -710,17 +722,11 @@ public class HomeActivity extends Activity implements ThemeState.Listener {
             }
         };
 
-        final AppsPage ap = new AppsPage(this, appRepo, prefs);
-        final WallpaperPage wp = new WallpaperPage(this);
-        final ScenarioPage sp = new ScenarioPage(this);
-        final SettingsPage stp = new SettingsPage(this);
-
-        pages[PAGE_APPS] = ap;
-        pages[PAGE_WALLPAPER] = wp;
-        pages[PAGE_SCENARIO] = sp;
-        pages[PAGE_SETTINGS] = stp;
-
-        ap.setListener(new AppsPage.Listener() {
+        switch (index) {
+            case PAGE_APPS: {
+                final AppsPage ap = new AppsPage(this, appRepo, prefs);
+                pages[PAGE_APPS] = ap;
+                ap.setListener(new AppsPage.Listener() {
             public void onApp(String pkg, String label) {
                 launchPkg(pkg, label);
             }
@@ -728,10 +734,14 @@ public class HomeActivity extends Activity implements ThemeState.Listener {
             public void onFavChanged() {
                 home.refreshApps();
             }
-        });
-
-        wp.bind(prefs);
-        wp.setListener(new WallpaperPage.Listener() {
+                });
+                break;
+            }
+            case PAGE_WALLPAPER: {
+                final WallpaperPage wp = new WallpaperPage(this);
+                pages[PAGE_WALLPAPER] = wp;
+                wp.bind(prefs);
+                wp.setListener(new WallpaperPage.Listener() {
             public void onWallpaperChanged() {
                 applyWallpaper(true);
             }
@@ -743,12 +753,20 @@ public class HomeActivity extends Activity implements ThemeState.Listener {
             public void toast(String msg) {
                 HomeActivity.this.toast(msg);
             }
-        });
-
-        sp.bind(prefs);
-
-        stp.bind(prefs);
-        stp.setListener(new SettingsPage.Listener() {
+                });
+                break;
+            }
+            case PAGE_SCENARIO: {
+                ScenarioPage sp = new ScenarioPage(this);
+                pages[PAGE_SCENARIO] = sp;
+                sp.bind(prefs);
+                break;
+            }
+            case PAGE_SETTINGS: {
+                SettingsPage stp = new SettingsPage(this);
+                pages[PAGE_SETTINGS] = stp;
+                stp.bind(prefs);
+                stp.setListener(new SettingsPage.Listener() {
             public void onColorsChanged() {
                 applyColors();
             }
@@ -787,14 +805,16 @@ public class HomeActivity extends Activity implements ThemeState.Listener {
             public void toast(String msg) {
                 HomeActivity.this.toast(msg);
             }
-        });
-
-        for (Page p : pages) {
-            p.setHost(host);
-            p.setVisibility(View.GONE);
-            stage.addView(p, new FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+                });
+                break;
+            }
         }
+
+        Page p = pages[index];
+        p.setHost(host);
+        p.setVisibility(View.GONE);
+        stage.addView(p, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
         /* toast 要在最上层 */
         if (toast != null) toast.bringToFront();
@@ -821,9 +841,10 @@ public class HomeActivity extends Activity implements ThemeState.Listener {
     }
 
     private void showPage(int index) {
+        if (index >= 0) ensurePage(index);   // v1.2.0：内页懒加载，首次进入才构建
         current = index;
         for (int i = 0; i < pages.length; i++) {
-            pages[i].setVisibility(i == index ? View.VISIBLE : View.GONE);
+            if (pages[i] != null) pages[i].setVisibility(i == index ? View.VISIBLE : View.GONE);
         }
         home.setVisibility(index < 0 ? View.VISIBLE : View.GONE);
         updateDockVisibility();

@@ -21,13 +21,13 @@ import java.net.URL;
 /**
  * X5桌面 OTA：在线检查版本 -> 下载 APK -> 拉起系统安装器。
  *
- * <p>维护者（@Anh）在 {@link #UPDATE_URL}（仓库 1971045330/X5-）托管一个 JSON，格式：
+ * <p>维护者在 {@link #UPDATE_URL}（部署服务器直链，不经 GitHub）托管一个 JSON，格式：
  * <pre>
  * {
  *   "versionCode": 4,
  *   "versionName": "1.2.0",
  *   "note": "1. 修复 xxx\n2. 新增 yyy",
- *   "url": "https://github.com/1971045330/X5-/releases/download/v1.2.0/X5Launcher_v1.2.0.apk"
+ *   "url": "https://37o45h7ueo45rdqt23z.traesite.cn/X5Launcher_v1.2.0.apk"
  * }
  * </pre>
  * 当 {@code versionCode} 大于当前已装版本时即提示更新。换地址只改 {@link #UPDATE_URL}。
@@ -37,9 +37,9 @@ import java.net.URL;
  */
 public final class OtaClient {
 
-    /** 由维护者托管的更新描述 JSON（仓库 1971045330/X5-），换地址只改这里。 */
+    /** 更新描述 JSON 的直链地址（部署服务器，不经 GitHub），换地址只改这里。 */
     public static final String UPDATE_URL =
-            "https://raw.githubusercontent.com/1971045330/X5-/main/update.json";
+            "https://37o45h7ueo45rdqt23z.traesite.cn/update.json";
 
     public static final int STATE_ERROR = -1;
     public static final int STATE_NO_UPDATE = 0;

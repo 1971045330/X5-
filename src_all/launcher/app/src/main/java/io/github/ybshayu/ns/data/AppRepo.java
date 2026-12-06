@@ -105,12 +105,7 @@ public final class AppRepo {
                 if (Intent.ACTION_PACKAGE_ADDED.equals(a)
                         || Intent.ACTION_PACKAGE_REMOVED.equals(a)
                         || Intent.ACTION_PACKAGE_REPLACED.equals(a)) {
-                    main.post(new Runnable() {
-                        public void run() {
-                            reload();
-                            notifyChanged();
-                        }
-                    });
+                    reloadAsync();
                 }
             }
         };
@@ -123,7 +118,7 @@ public final class AppRepo {
             ctx.registerReceiver(pkgWatcher, f);
         } catch (Throwable ignored) {
         }
-        reload();
+        reloadAsync();
     }
 
     public void stop() {
@@ -156,10 +151,32 @@ public final class AppRepo {
     /* ---------- 查询 ---------- */
 
     public List<Entry> apps() {
-        return apps;
+        /* v1.2.0：返回快照。清单改在后台线程重建（reloadAsync），
+         * 主线程遍历快照，避免与后台替换并发。 */
+        synchronized (apps) {
+            return new ArrayList<Entry>(apps);
+        }
     }
 
-    /** 重新查询 PackageManager 并重建列表。 */
+    /**
+     * v1.2.0：后台异步重建清单。queryIntentActivities + 逐应用 loadLabel 是一串
+     * binder IPC，几十个应用要几百毫秒，原来在 onCreate 主线程同步跑，直接拖慢冷启动。
+     * 现在放到单线程池里查，完成后回主线程通知监听方。
+     */
+    private void reloadAsync() {
+        iconPool.execute(new Runnable() {
+            public void run() {
+                reload();
+                main.post(new Runnable() {
+                    public void run() {
+                        notifyChanged();
+                    }
+                });
+            }
+        });
+    }
+
+    /** 重新查询 PackageManager 并重建列表（在调用线程内同步执行）。 */
     public void reload() {
         List<Entry> out = new ArrayList<Entry>();
         try {

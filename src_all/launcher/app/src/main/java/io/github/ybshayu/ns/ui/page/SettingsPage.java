@@ -275,7 +275,7 @@ public class SettingsPage extends Page {
         c4.addView(historyHint, Ui.lp(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
 
         /* 公告 + OTA（X5桌面） */
-        TextView banner = Ui.text(c, "开源免费 · 谁都能装 @Anh", 13, Palette.TX, true);
+        TextView banner = Ui.text(c, "开源免费 谁都能装", 13, Palette.TX, true);
         banner.setGravity(Gravity.CENTER);
         banner.setBackground(Ui.glass(12f, 0x0FFFFFFF, 0x264DA3FF));
         banner.setPadding(18, 12, 18, 12);
